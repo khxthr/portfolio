@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Khathir R V — Portfolio</title>
+<meta name="claude:search" content="A personal developer portfolio website for a computer science student working in AI/ML and full-stack development. Visitors scroll through an animated 3D particle orb and wave-field hero, experience timeline, project cards, skills, certifications, an in-page resume viewer and contact details. Electric blue and lime on a dark or light ground with bold futuristic type; similar to a personal site, CV page or developer landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f4ef,#07080f);--bg2:light-dark(#ffffff,#0e1020);--ink:light-dark(#0b0d1a,#eef0ff);--mute:light-dark(#4b5070,#9aa0c4);--line:light-dark(#d9dbe6,#1f2340);--blue:#2a3cff;--blue2:light-dark(#2a3cff,#6f7bff);--lime:#d4ff3a;--glass:light-dark(rgba(255,255,255,.7),rgba(16,18,36,.6))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,"Inter Tight",sans-serif;line-height:1.05;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(32px,5vw,52px)}a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{padding:clamp(72px,10vw,130px) 0}
+.lede{color:var(--mute);max-width:62ch;margin:16px 0 0}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+.chip{display:inline-block;padding:5px 11px;border:1px solid var(--line);border-radius:99px;font-size:13px;color:var(--mute);background:var(--glass)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<style>
+nav{position:fixed;inset:14px 0 auto;z-index:20;pointer-events:none}
+nav .bar{pointer-events:auto;display:flex;align-items:center;gap:6px;margin:0 auto;width:fit-content;max-width:calc(100% - 24px);padding:6px;border:1px solid var(--line);border-radius:99px;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);overflow-x:auto}
+nav a{flex:none;text-decoration:none;font-size:14px;padding:9px 14px;border-radius:99px;color:var(--mute);transition:.25s}
+nav a:hover,nav a:focus-visible{color:var(--ink);background:var(--line);outline:none}
+nav .logo{font-family:Unbounded,"Inter Tight",system-ui,sans-serif;font-weight:800;color:var(--ink);background:var(--lime);color:#0b0d1a}
+nav .cta{background:var(--blue);color:#fff}
+nav .cta:hover{background:var(--blue);color:#fff;filter:brightness(1.15)}
+</style>
+<nav><div class="bar">
+<a class="logo" href="#top" aria-label="Back to top">KR</a>
+<a href="#about">About</a><a href="#work">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#top" data-resume>Resume</a><a class="cta" href="#contact">Contact</a>
+</div></nav>
+
+<!-- HERO -->
+<style>
+#top{position:relative;min-height:100svh;display:grid;align-items:end;padding:120px 0 56px;overflow:hidden;isolation:isolate}
+#top>.wrap{width:100%}
+#net{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+#top::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(transparent,var(--bg));z-index:-1;pointer-events:none}
+.status{display:inline-flex;align-items:center;gap:9px;font-size:14px;padding:7px 14px 7px 10px;border-radius:99px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px)}
+.status i{width:9px;height:9px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 rgba(212,255,58,.7);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(212,255,58,0)}100%{box-shadow:0 0 0 0 rgba(212,255,58,0)}}
+.name{font-size:clamp(52px,12vw,168px);font-weight:800;margin:22px 0 10px;line-height:.92;letter-spacing:-.045em}
+.name span{display:block;color:var(--blue2)}
+.role{font-size:clamp(19px,2.4vw,26px);font-weight:500;margin:0}
+.role b{color:var(--blue2);font-weight:600;border-right:2px solid var(--lime);padding-right:4px;animation:caret 1s steps(1) infinite}
+@keyframes caret{50%{border-color:transparent}}
+.hero-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:99px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(10px);transition:transform .25s,background .25s;cursor:pointer;font:600 16px "Inter Tight",sans-serif;color:var(--ink)}
+.btn:hover{transform:translateY(-2px)}.btn:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.btn.p{background:var(--lime);color:#0b0d1a;border-color:transparent}
+.btn svg{width:18px;height:18px}
+.hint{position:absolute;right:clamp(16px,4vw,40px);bottom:60px;font-size:13px;color:var(--mute);writing-mode:vertical-rl}
+@media(max-width:700px){.hint{display:none}}
+</style>
+<header id="top">
+<canvas id="net" aria-hidden="true"></canvas>
+<div class="wrap">
+<div class="status rv"><i></i> B.Tech CSE @ SRMIST · open to internships</div>
+<h1 class="name rv">Khathir<span>R V.</span></h1>
+<p class="role rv">I build <b id="typed">graph neural networks</b></p>
+<div class="hero-row rv">
+<a class="btn p" href="#projects">See my work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<button class="btn" type="button" data-resume><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>View resume</button>
+<a class="btn" href="https://github.com/khxthr"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.3 4 18.3 4.3 18.3 4.3c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5Z"/></svg>GitHub</a>
+<a class="btn" href="https://www.linkedin.com/in/khathir-r-v-8b8a35325"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg>LinkedIn</a>
+</div>
+</div>
+<div class="hint">scroll ↓ · move or click to ripple</div>
+</header>
+
+<!-- ABOUT -->
+<style>
+#about .grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.big{font-family:Unbounded,"Inter Tight",system-ui,sans-serif;font-size:clamp(24px,3.2vw,38px);font-weight:500;line-height:1.25;letter-spacing:-.02em;margin:0}
+.big em{font-style:normal;color:var(--blue2)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stat{padding:22px;border-radius:22px;background:var(--bg2);border:1px solid var(--line)}
+.stat b{display:block;font-family:Unbounded,"Inter Tight",system-ui,sans-serif;font-size:clamp(34px,4vw,48px);line-height:1;letter-spacing:-.03em}
+.stat:first-child{background:var(--blue);color:#fff;border-color:transparent}
+.stat:nth-child(4){background:var(--lime);color:#0b0d1a;border-color:transparent}
+.stat span{font-size:14px;opacity:.8}
+@media(max-width:820px){#about .grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="about"><div class="wrap grid">
+<div class="rv">
+<p class="big">Aspiring software engineer working across <em>AI/ML</em>, <em>full-stack</em> and <em>system design</em> — from graph attention models that catch payment fraud to apps people actually use.</p>
+<p class="lede">I'm a Computer Science undergrad at SRM Institute of Science and Technology, Chennai (class of 2028). Right now I'm leading a UROP research project on UPI fraud detection with a hybrid heterogeneous graph attention network, and shipping full-stack products on the side.</p>
+</div>
+<div class="stats rv">
+<div class="stat"><b>8.09</b><span>CGPA / 10</span></div>
+<div class="stat"><b>2</b><span>AI/ML internships</span></div>
+<div class="stat"><b>8+</b><span>projects shipped</span></div>
+<div class="stat"><b>Finalist</b><span>YUVA AI-Thon</span></div>
+</div>
+</div></section>
+
+<!-- EXPERIENCE -->
+<style>
+#work{background:var(--bg2);border-block:1px solid var(--line)}
+.tl{margin-top:48px;display:grid;gap:18px}
+.job{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:24px;padding:28px;border-radius:26px;border:1px solid var(--line);background:var(--bg);position:relative;overflow:hidden}
+.job::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),rgba(42,60,255,.12),transparent 60%);opacity:0;transition:.3s;pointer-events:none}
+.job:hover::before{opacity:1}
+.job h3{font-size:22px}.job .when{color:var(--mute);font-size:14px;margin-top:6px}
+.job ul{margin:12px 0 0;padding-left:18px;color:var(--mute)}.job li{margin:5px 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+@media(max-width:700px){.job{grid-template-columns:minmax(0,1fr);gap:10px}}
+</style>
+<section id="work"><div class="wrap">
+<h2 class="rv">Experience</h2>
+<div class="tl" id="jobs"></div>
+</div></section>
+
+<!-- PROJECTS -->
+<style>
+.pgrid{margin-top:48px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.card{grid-column:span 2;position:relative;display:flex;flex-direction:column;gap:12px;padding:26px;border-radius:26px;background:var(--bg2);border:1px solid var(--line);text-decoration:none;overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .3s;transform-style:preserve-3d}
+.card:hover{border-color:var(--blue2)}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(212,255,58,.14),transparent 60%);opacity:0;transition:.3s;pointer-events:none}
+.card:hover::before{opacity:1}
+.card.w{grid-column:span 3}.card.xl{grid-column:span 4;background:var(--blue);color:#fff;border-color:transparent}
+.card.xl .chip{color:#fff;border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.08)}.card.xl p{color:rgba(255,255,255,.85)}
+.card h3{font-size:clamp(20px,2.2vw,28px)}.card p{margin:0;color:var(--mute);font-size:16px}
+.card .k{font-size:13px;font-weight:600;color:var(--blue2)}.card.xl .k{color:var(--lime)}
+.card .go{margin-top:auto;font-weight:600;font-size:14px;display:flex;gap:6px;align-items:center}
+.card .viz{height:110px;margin:-4px 0 4px}
+@media(max-width:980px){.card,.card.w{grid-column:span 3}.card.xl{grid-column:span 6}}
+@media(max-width:640px){.card,.card.w,.card.xl{grid-column:span 6}}
+</style>
+<section id="projects"><div class="wrap">
+<h2 class="rv">Selected projects</h2>
+<p class="lede rv">Research prototypes, AI platforms and tools — most of them open on GitHub.</p>
+<div class="pgrid" id="pgrid"></div>
+</div></section>
+
+<!-- SKILLS -->
+<style>
+#skills{background:var(--blue);color:#fff;overflow:hidden}
+#skills .lede{color:rgba(255,255,255,.8)}
+.marq{display:flex;gap:14px;margin:44px 0 10px;width:max-content;animation:mq 40s linear infinite}
+.marq.r{animation-direction:reverse;margin-top:0}
+.marq span{font-family:Unbounded,"Inter Tight",system-ui,sans-serif;font-size:clamp(22px,3vw,34px);font-weight:700;white-space:nowrap;padding:10px 22px;border-radius:99px;border:1px solid rgba(255,255,255,.3)}
+.marq span:nth-child(3n){background:var(--lime);color:#0b0d1a;border-color:transparent}
+@keyframes mq{to{transform:translateX(-50%)}}
+.sk{margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.sk div{padding:22px;border-radius:22px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18)}
+.sk h3{font-size:16px;margin-bottom:10px;color:var(--lime)}
+.sk p{margin:0;font-size:15px;color:rgba(255,255,255,.88)}
+</style>
+<section id="skills">
+<div class="wrap"><h2 class="rv">Tech I work with</h2><p class="lede rv">From model training to production APIs and the interface on top.</p></div>
+<div class="marq" id="m1"></div><div class="marq r" id="m2"></div>
+<div class="wrap"><div class="sk" id="sk"></div></div>
+</section>
+
+<!-- CERTS + ACHIEVEMENTS -->
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);margin-top:44px}
+.list{display:grid;gap:12px}
+.item{display:flex;gap:16px;align-items:flex-start;padding:20px;border-radius:20px;border:1px solid var(--line);background:var(--bg2)}
+.item .ic{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--blue);color:#fff;font-family:Unbounded,"Inter Tight",system-ui,sans-serif;font-weight:700;font-size:14px}
+.item.a .ic{background:var(--lime);color:#0b0d1a}
+.item h3{font-family:"Inter Tight",system-ui,sans-serif;font-size:17px;font-weight:600;letter-spacing:0}
+.item p{margin:3px 0 0;color:var(--mute);font-size:15px}
+.two h3.t{font-size:20px;margin-bottom:4px}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="certs"><div class="wrap">
+<h2 class="rv">Credentials</h2>
+<div class="two">
+<div class="rv"><h3 class="t">Certifications</h3><div class="list" id="cl"></div></div>
+<div class="rv"><h3 class="t">Achievements &amp; education</h3><div class="list" id="al"></div></div>
+</div>
+</div></section>
+
+<!-- CONTACT -->
+<style>
+#contact{padding-bottom:40px}
+.cbox{position:relative;border-radius:36px;padding:clamp(36px,7vw,90px);background:var(--ink);color:var(--bg);overflow:hidden;isolation:isolate}
+.cbox::before{content:"";position:absolute;width:520px;height:520px;right:-160px;top:-200px;border-radius:50%;background:var(--blue);filter:blur(60px);opacity:.55;z-index:-1;animation:float 9s ease-in-out infinite alternate}
+.cbox::after{content:"";position:absolute;width:300px;height:300px;left:-80px;bottom:-140px;border-radius:50%;background:var(--lime);filter:blur(70px);opacity:.35;z-index:-1;animation:float 11s ease-in-out infinite alternate-reverse}
+@keyframes float{to{transform:translate(-60px,50px)}}
+.cbox h2{font-size:clamp(36px,7vw,88px);letter-spacing:-.04em}
+.cbox p{opacity:.75;max-width:52ch}
+.mail{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:28px}
+.mail .addr{font-size:clamp(18px,2.4vw,26px);font-weight:600}
+.cbox .btn{color:var(--bg);border-color:color-mix(in srgb,var(--bg) 30%,transparent);background:transparent}
+.cbox .btn.p{color:#0b0d1a;background:var(--lime)}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:28px 0;color:var(--mute);font-size:14px}
+</style>
+<section id="contact"><div class="wrap">
+<div class="cbox rv">
+<h2>Let's build something.</h2>
+<p>Open to internships, research collaborations and hackathon teams in AI/ML and full-stack development.</p>
+<div class="mail">
+<span class="addr">khathir9519@gmail.com</span>
+<button class="btn p" id="copy" type="button">Copy email</button>
+<a class="btn" href="mailto:khathir9519@gmail.com">Send mail</a>
+<button class="btn" type="button" data-resume>Resume</button>
+<a class="btn" href="https://github.com/khxthr">GitHub</a>
+<a class="btn" href="https://www.linkedin.com/in/khathir-r-v-8b8a35325">LinkedIn</a>
+</div>
+</div>
+<footer><span>© 2026 Khathir R V · Chennai, India</span><span>Built with HTML, CSS &amp; a little graph theory</span></footer>
+</div></section>
+
+<!-- RESUME VIEWER -->
+<style>
+dialog#rv{width:min(980px,100% - 24px);max-height:calc(100svh - 24px);padding:0;border:1px solid var(--line);border-radius:26px;background:var(--bg2);color:var(--ink);overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.45)}
+dialog#rv::backdrop{background:rgba(5,6,14,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+dialog#rv[open]{display:flex;flex-direction:column;animation:pop .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.97)}}
+.rvh{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 14px 12px 22px;border-bottom:1px solid var(--line)}
+.rvh h3{font-size:17px;margin-right:auto}
+.rvh .btn{min-height:44px;padding:0 16px;font-size:14px}
+.rvb{overflow:auto;background:light-dark(#e6e8f0,#05060c);padding:clamp(10px,3vw,28px);flex:1}
+.rvb img{display:block;width:100%;max-width:850px;height:auto;margin:0 auto;border-radius:6px;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.25);transition:max-width .3s}
+.rvb.z img{max-width:1700px;width:1700px}
+</style>
+<dialog id="rv" aria-label="Resume of Khathir R V">
+<div class="rvh"><h3>Resume · Khathir R V</h3>
+<button class="btn" type="button" id="rvz">Zoom in</button>
+<a class="btn" href="resume.webp" target="_blank" rel="noopener">Open full size</a>
+<a class="btn" href="Khathir_R_V_Resume.pdf" download>Download PDF</a>
+<button class="btn p" type="button" id="rvx" aria-label="Close resume">Close ✕</button></div>
+<div class="rvb" id="rvb"><img src="resume.webp" width="1700" height="2200" alt="Resume of Khathir R V: education, technical skills, experience, projects, certifications and achievements" loading="lazy"></div>
+</dialog>
+
+<script>
+{
+const jobs=[
+ {co:'ImageGrafix',role:'AI/ML Intern',when:'1 month · Chennai, TN',tags:['Python','YOLO11','OpenCV','.NET 9','Avalonia UI'],pts:['Built a YOLO11 computer-vision pipeline that detects engineering symbols in high-resolution P&ID drawings.','Built a local-first PDF toolkit for merge, split, extract and format conversion.','Engineered a cross-platform folder compare-and-merge desktop app with .NET 9 and Avalonia UI.','Designed, tested and refined AI/ML and desktop features with the team.']},
+ {co:'Contus Tech',role:'AI/ML Intern',when:'1 month · Chennai, TN',tags:['Python','ML pipelines'],pts:['Designed and evaluated core machine-learning model pipelines in a production-adjacent environment.','Worked hands-on with AI model integration and real-world data preprocessing.']}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('jobs').innerHTML=jobs.map(j=>`<article class="job rv"><div><h3>${esc(j.co)}</h3><div class="when">${esc(j.role)}<br>${esc(j.when)}</div></div><div><div class="tags">${j.tags.map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div><ul>${j.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div></article>`).join('');
+
+const projects=[
+ {c:'xl',k:'Research · UROP',t:'UPI Fraud Hybrid GAT',d:'Fraud detection for UPI payments: a heterogeneous graph attention network over users, merchants, devices and locations, plus a risk engine that decides allow, MFA or block — with explanations.',tags:['PyTorch','PyG','GATv2','scikit-learn'],url:'https://github.com/khxthr/Upi-Fraud-Hybrid-Gat',viz:1},
+ {c:'',k:'Healthcare AI',t:'Infinite Helix',d:'Reads lab reports with OCR + NLP (spaCy, BioBERT) and risk-scores 30+ health parameters, with support for 26+ languages.',tags:['FastAPI','BioBERT','PostgreSQL'],url:'https://github.com/khxthr/Infinite-Helix'},
+ {c:'w',k:'Computer vision · Internship',t:'P&ID Symbol Detection',d:'Tiled YOLO11 inference with global NMS finds valves and reducers in giant engineering drawings, served through a FastAPI dashboard.',tags:['YOLO11','OpenCV','FastAPI'],url:'https://github.com/khxthr/P-ID-Detection-'},
+ {c:'w',k:'Insurtech',t:'InsurNova',d:'Parametric insurance for gig workers: 8 React screens — dashboards, claims manager, payout simulator and custom SVG charts — on a Flask API.',tags:['React','Vite','Tailwind','Flask']},
+ {c:'',k:'Market intelligence',t:'Nichely AI',d:'NLP and ML that surface niche business opportunities from market trends, keywords and user intent.',tags:['React','FastAPI','NLP'],url:'https://github.com/khxthr/Nichely'},
+ {c:'',k:'Fintech · Live',t:'Lune',d:'GST billing and invoicing with real-time tax calculation and print-ready PDF export.',tags:['JavaScript','Flask'],url:'https://lune-snowy.vercel.app'},
+ {c:'',k:'Mobile',t:'TOGA',d:'Offline-first companion app for flight cadets: study tracking, logbook and notes with background sync.',tags:['Flutter','Riverpod','Hive'],url:'https://github.com/khxthr/TOGA'},
+ {c:'w',k:'Desktop · Internship',t:'Directory Compare & Merge',d:'Diff two folder trees with SHA-256 hashing and an LCS line diff, then merge block by block with undo/redo.',tags:['C#','.NET 9','Avalonia'],url:'https://github.com/khxthr/FIle-Comparison'},
+ {c:'w',k:'Tools · Internship',t:'PDF Toolkit',d:'Merge, split, extract page ranges and render PDFs to images at any DPI.',tags:['React','TypeScript','PyMuPDF'],url:'https://github.com/khxthr/PDF-Manager'}
+];
+const vizSVG=`<svg class="viz" viewBox="0 0 400 110" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><g fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1.5" stroke-dasharray="2 5"><path d="M40 70L120 30L210 60L300 25L370 70M120 30L150 95L210 60L260 95L300 25M40 70L150 95"/></g>${[[40,70,'U'],[120,30,'M'],[210,60,'U'],[300,25,'D'],[370,70,'L'],[150,95,'L'],[260,95,'M']].map(([x,y,l],i)=>`<g><circle cx="${x}" cy="${y}" r="13" fill="#2a3cff" stroke="${i%3?'#fff':'#d4ff3a'}" stroke-width="2"/><text x="${x}" y="${y+4}" fill="#fff" font-size="11" font-weight="700" text-anchor="middle" font-family="Unbounded,sans-serif">${l}</text></g>`).join('')}<circle r="4" fill="#d4ff3a"><animateMotion dur="3s" repeatCount="indefinite" path="M40 70L120 30L210 60L300 25L370 70"/></circle></svg>`;
+document.getElementById('pgrid').innerHTML=projects.map(p=>{const tag=p.url?'a':'div';return `<${tag} class="card rv ${p.c}" ${p.url?`href="${esc(p.url)}"`:''}>${p.viz?vizSVG:''}<span class="k">${esc(p.k)}</span><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><div class="tags">${p.tags.map(t=>`<span class="chip">${esc(t)}</span>`).join('')}</div>${p.url?`<span class="go">${p.url.includes('github')?'View code':'Open live site'} →</span>`:'<span class="go" style="opacity:.6">Private repo</span>'}</${tag}>`}).join('');
+
+const marquee=['PyTorch','React','FastAPI','Next.js','Python','PyG','Docker','PostgreSQL','YOLO11','TypeScript','Flutter','AWS','LLMs','RAG','Agentic AI','Java','NestJS','OpenCV'];
+const m=marquee.map(t=>`<span>${t}</span>`).join('');
+document.getElementById('m1').innerHTML=m+m;
+const m2=[...marquee].reverse().map(t=>`<span>${t}</span>`).join('');
+document.getElementById('m2').innerHTML=m2+m2;
+const skills=[
+ ['Languages','C, C++, Python, Java, JavaScript, TypeScript'],
+ ['AI / ML','PyTorch, PyTorch Geometric, scikit-learn, OpenCV, NumPy, Pandas, LLMs, RAG, Agentic AI, Generative AI, NLP (spaCy, BioBERT)'],
+ ['Web & apps','React, Next.js, Node.js, NestJS, Express, Flask, FastAPI, Flutter, Tailwind CSS'],
+ ['Data','PostgreSQL, MySQL, MongoDB, Firebase, Supabase'],
+ ['DevOps & tools','Git, GitHub, Docker, AWS, Linux, Postman'],
+ ['CS fundamentals','Data structures & algorithms, operating systems, DBMS, OOP']
+];
+document.getElementById('sk').innerHTML=skills.map(([h,p])=>`<div class="rv"><h3>${h}</h3><p>${p}</p></div>`).join('');
+
+const certs=[['AWS','AWS AI/ML badge','Amazon Web Services · cloud machine-learning foundations'],['GA','Generative AI badge','Cisco · generative AI frameworks and prompting'],['NP','NPTEL certification','Course with verified assessment'],['CS','Cybersecurity workshop, level 1','Ethical hacking and secure coding']];
+document.getElementById('cl').innerHTML=certs.map(([i,h,p])=>`<div class="item"><span class="ic">${i}</span><div><h3>${h}</h3><p>${p}</p></div></div>`).join('');
+const ach=[['AI','Finalist — YUVA AI-Thon','Built an AI system in a competitive hackathon'],['R','UROP research, SRMIST','UPI fraud detection with graph attention networks'],['SRM','B.Tech CSE, SRMIST','2024 – 2028 · CGPA 8.09 / 10'],['CPS','Chennai Public School','Class X 91.8% · Class XII 79%']];
+document.getElementById('al').innerHTML=ach.map(([i,h,p])=>`<div class="item a"><span class="ic">${i}</span><div><h3>${h}</h3><p>${p}</p></div></div>`).join('');
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
+
+/* spotlight + tilt */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('.card,.job').forEach(c=>{
+ c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;c.style.setProperty('--mx',x+'px');c.style.setProperty('--my',y+'px');if(!reduce&&c.classList.contains('card'))c.style.transform=`perspective(900px) rotateX(${(y/r.height-.5)*-5}deg) rotateY(${(x/r.width-.5)*6}deg) translateY(-4px)`});
+ c.addEventListener('pointerleave',()=>{c.style.transform=''});
+});
+
+/* typed roles */
+const roles=['graph neural networks','full-stack products','computer-vision pipelines','AI healthcare tools','agentic AI systems'];
+const ty=document.getElementById('typed');let ri=0,ci=roles[0].length,del=true;
+if(!reduce)setInterval(()=>{const w=roles[ri];if(del){ci--;if(ci<=0){del=false;ri=(ri+1)%roles.length}}else{ci++;if(ci>=roles[ri].length+12)del=true}ty.textContent=roles[ri].slice(0,Math.max(0,Math.min(ci,roles[ri].length)))||'​'},70);
+
+/* copy */
+const cp=document.getElementById('copy');
+cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('khathir9519@gmail.com');cp.textContent='Copied ✓'}catch(e){cp.textContent='Select the address to copy'}setTimeout(()=>cp.textContent='Copy email',2200)});
+
+
+/* resume viewer */
+const dlg=document.getElementById('rv'),rvb=document.getElementById('rvb'),rvz=document.getElementById('rvz');
+document.querySelectorAll('[data-resume]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();rvb.classList.remove('z');rvz.textContent='Zoom in';dlg.showModal();rvb.scrollTop=0}));
+document.getElementById('rvx').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+rvz.addEventListener('click',()=>{const z=rvb.classList.toggle('z');rvz.textContent=z?'Fit to width':'Zoom in'});
+
+/* hero: particle orb + wave field */
+const cv=document.getElementById('net'),ctx=cv.getContext('2d');
+let W=0,H=0,dpr=1,pts=[],mx=0,my=0,gx=0,gy=0,t=0,rip=[];
+function size(){dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+ const N=W<700?520:900,g=Math.PI*(3-Math.sqrt(5));pts=Array.from({length:N},(_,i)=>{const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),th=g*i;return{x:Math.cos(th)*r,y,z:Math.sin(th)*r,h:Math.random()<.08}})}
+const ro=new ResizeObserver(size);ro.observe(cv);
+const host=cv.parentElement;
+host.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();gx=(e.clientX-r.left)/W-.5;gy=(e.clientY-r.top)/H-.5});
+host.addEventListener('pointerleave',()=>{gx=gy=0});
+host.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect();rip.push({x:e.clientX-r.left,y:e.clientY-r.top,t:0})});
+function isDark(){const d=document.documentElement.dataset.theme;return d?d==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
+function frame(){
+ t+=.006;mx+=(gx-mx)*.05;my+=(gy-my)*.05;ctx.clearRect(0,0,W,H);
+ const dark=isDark(),mob=W<760;
+ /* wave field */
+ const rows=26,cols=mob?26:48,horizon=H*.58,base=H*1.02,fov=W*.9;
+ for(let j=0;j<rows;j++){const zf=j/(rows-1),depth=1+zf*5;
+  for(let i=0;i<cols;i++){const xf=i/(cols-1)-.5;
+   let wy=Math.sin(xf*9+t*3+zf*6)*.5+Math.cos(xf*5-t*2+zf*9)*.5;
+   const sx=W/2+xf*W*2.2/depth+mx*40/depth,sy0=horizon+(base-horizon)/depth;
+   for(const r of rip){const d=Math.hypot(sx-r.x,sy0-r.y),k=d-r.t*600;if(Math.abs(k)<80)wy+=Math.cos(k/14)*(1-r.t)*1.6}
+   const sy=sy0-wy*30/depth,a=Math.min(1,(1-zf)*1.1);
+   ctx.fillStyle=wy>.75?`rgba(212,255,58,${a})`:(dark?`rgba(120,132,255,${a})`:`rgba(42,60,255,${a*.7})`);
+   ctx.fillRect(sx,sy,3/depth+.9,3/depth+.9)}}
+ rip=rip.filter(r=>(r.t+=.012)<1);
+ /* orb */
+ const cx=mob?W*.5:W*.73,cy=mob?H*.3:H*.4,R=Math.min(W,H)*(mob?.26:.3);
+ const ry=t*1.2+mx*1.5,rx=.35+my*1.2,cyR=Math.cos(ry),syR=Math.sin(ry),cxR=Math.cos(rx),sxR=Math.sin(rx);
+ const glow=ctx.createRadialGradient(cx,cy,R*.1,cx,cy,R*1.5);glow.addColorStop(0,'rgba(42,60,255,.28)');glow.addColorStop(1,'rgba(42,60,255,0)');
+ ctx.fillStyle=glow;ctx.beginPath();ctx.arc(cx,cy,R*1.5,0,7);ctx.fill();
+ const breathe=1+Math.sin(t*4)*.02;
+ const proj=pts.map(p=>{let x=p.x*cyR+p.z*syR,z=-p.x*syR+p.z*cyR,y=p.y*cxR-z*sxR;z=p.y*sxR+z*cxR;
+  const n=1+.07*Math.sin(p.y*8+t*6)*Math.cos(p.x*6-t*4);const s=2.4/(2.4-z);return{X:cx+x*R*s*n*breathe,Y:cy+y*R*s*n*breathe,z,h:p.h}}).sort((a,b)=>a.z-b.z);
+ for(const p of proj){const a=.25+(p.z+1)*.38,sz=(p.z+1.4)*1.2;
+  ctx.fillStyle=p.h?`rgba(212,255,58,${a})`:(dark?`rgba(200,206,255,${a})`:`rgba(42,60,255,${a})`);ctx.fillRect(p.X-sz/2,p.Y-sz/2,sz,sz)}
+ /* orbit rings */
+ for(let k=0;k<2;k++){ctx.save();ctx.translate(cx,cy);ctx.rotate(k?-.5+mx*.3:.35+t*.2);ctx.scale(1,.22+my*.1);
+  ctx.strokeStyle=k?'rgba(212,255,58,.55)':(dark?'rgba(111,123,255,.5)':'rgba(42,60,255,.45)');ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(0,0,R*(1.35+k*.18),0,7);ctx.stroke();
+  const ang=t*(k?-2.2:1.6);ctx.fillStyle='#d4ff3a';ctx.beginPath();ctx.arc(Math.cos(ang)*R*(1.35+k*.18),Math.sin(ang)*R*(1.35+k*.18),k?4:3,0,7);ctx.fill();ctx.restore()}
+ if(!reduce)requestAnimationFrame(frame);
+}
+size();frame();
+}
+</script>
+</body>
+</html>
