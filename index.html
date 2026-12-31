@@ -273,7 +273,7 @@ const skills=[
 ];
 document.getElementById('sk').innerHTML=skills.map(([h,p])=>`<div class="rv"><h3>${h}</h3><p>${p}</p></div>`).join('');
 
-const certs=[['AWS','AWS AI/ML badge','Amazon Web Services · cloud machine-learning foundations'],['GA','Generative AI badge','Cisco · generative AI frameworks and prompting'],['NP','NPTEL certification','Course with verified assessment'],['CS','Cybersecurity workshop, level 1','Ethical hacking and secure coding']];
+const certs=[['AWS','AWS Certified AI Practitioner','Amazon Web Services · AI, ML and generative AI on AWS'],['AWS','AWS AI/ML badge','Amazon Web Services · cloud machine-learning foundations'],['GA','Generative AI badge','Cisco · generative AI frameworks and prompting'],['NP','NPTEL certification','Course with verified assessment'],['CS','Cybersecurity workshop, level 1','Ethical hacking and secure coding']];
 document.getElementById('cl').innerHTML=certs.map(([i,h,p])=>`<div class="item"><span class="ic">${i}</span><div><h3>${h}</h3><p>${p}</p></div></div>`).join('');
 const ach=[['AI','Finalist — YUVA AI-Thon','Built an AI system in a competitive hackathon'],['R','UROP research, SRMIST','UPI fraud detection with graph attention networks'],['SRM','B.Tech CSE, SRMIST','2024 – 2028 · CGPA 8.09 / 10'],['CPS','Chennai Public School','Class X 91.8% · Class XII 79%']];
 document.getElementById('al').innerHTML=ach.map(([i,h,p])=>`<div class="item a"><span class="ic">${i}</span><div><h3>${h}</h3><p>${p}</p></div></div>`).join('');
